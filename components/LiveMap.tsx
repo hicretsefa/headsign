@@ -43,7 +43,22 @@ export default function LiveMap({ campus, departures, picked, onPick }: Props) {
   // biome-ignore lint/correctness/useExhaustiveDependencies: only builds the map once, campus changes are handled below
   useEffect(() => {
     let dead = false;
+    // the map weighs more than everything else together. on a phone its below the list, so it
+    // only gets loaded when you scroll
+    const seen = new Promise<void>((go) => {
+      const eyes = new IntersectionObserver(
+        ([e]) => {
+          if (!e.isIntersecting) return;
+          eyes.disconnect();
+          go();
+        },
+        { rootMargin: "0px 0px -170px" },
+      );
+      if (box.current) eyes.observe(box.current);
+      addEventListener("scroll", () => go(), { once: true, passive: true });
+    });
     (async () => {
+      await seen;
       const lib = await import("maplibre-gl");
       if (dead || !box.current) return;
       gl.current = lib;

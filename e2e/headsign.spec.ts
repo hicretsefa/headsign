@@ -133,3 +133,14 @@ test("other pages can read the board, nothing else", async ({ request }) => {
   const late = await request.get("/api/late/davis");
   expect(late.headers()["access-control-allow-origin"]).toBeUndefined();
 });
+
+test("the map waits until you can see it", async ({ page }) => {
+  await page.goto("/davis");
+  const map = page.locator("canvas.maplibregl-canvas");
+  if (test.info().project.name === "phone") {
+    await page.waitForTimeout(1500);
+    await expect(map).toHaveCount(0);
+    await page.mouse.wheel(0, 500);
+  }
+  await expect(map).toBeVisible({ timeout: 15_000 });
+});
