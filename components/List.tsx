@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { type CSSProperties, useState } from "react";
 import type { AgencyId, CampusId } from "@/lib/campuses";
 import { AGENCIES, CAMPUSES } from "@/lib/campuses";
 import type { Board, Departure } from "@/lib/types";
@@ -101,7 +101,7 @@ export function List(p: Props) {
                 onClick={() => p.onPick(d.id)}
                 aria-pressed={d.id === p.picked?.id}
               >
-                <span className={css.route} style={{ background: d.color, color: d.ink }}>
+                <span className={css.route} style={{ "--plate": d.color, "--on": d.ink } as CSSProperties}>
                   {d.route}
                 </span>
                 <span className={css.what}>

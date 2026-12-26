@@ -102,6 +102,8 @@
   border-radius: 10px;
 }
 .route {
+  background: var(--plate);
+  color: var(--on);
   justify-self: start;
   min-width: 46px;
   padding: 7px 6px 4px;
@@ -179,8 +181,10 @@
   & small {
     color: #b3bec1;
   }
+  /* some of the official colors get unreadable when they fade. so its just grey */
   & .route {
-    filter: saturate(0.45) brightness(0.8);
+    background: #3a4448;
+    color: #e6ecee;
   }
 }
 .rows li[data-on] small {

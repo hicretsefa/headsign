@@ -126,3 +126,10 @@ for (const path of ["/davis", "/say", "/sign/davis", "/nope"]) {
     expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(" | ")}`)).toEqual([]);
   });
 }
+
+test("other pages can read the board, nothing else", async ({ request }) => {
+  const board = await request.get("/api/board/davis");
+  expect(board.headers()["access-control-allow-origin"]).toBe("*");
+  const late = await request.get("/api/late/davis");
+  expect(late.headers()["access-control-allow-origin"]).toBeUndefined();
+});

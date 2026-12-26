@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!isCampus(campus)) return {};
   const c = CAMPUSES[campus];
   return {
-    title: `Headsign · live buses at ${c.name} campus`,
+    title: `Headsign, live buses at ${c.name} campus`,
     description: `Next buses leaving Sheridan's ${c.name} campus in ${c.city}, live.`,
     alternates: { canonical: `/${campus}` },
   };

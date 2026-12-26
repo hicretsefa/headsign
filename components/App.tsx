@@ -79,8 +79,8 @@ export function App({ initial, trips }: { initial: LiveBoard; trips: { now: numb
 
   useEffect(() => {
     document.title = picked
-      ? `${picked.route} in ${Math.max(0, Math.floor((picked.est - now) / 60))} min · ${c.name}`
-      : `Headsign · ${c.name}`;
+      ? `${picked.route} in ${Math.max(0, Math.floor((picked.est - now) / 60))} min, ${c.name}`
+      : `Headsign, ${c.name}`;
   }, [picked, now, c.name]);
 
   const toggleSound = () => {

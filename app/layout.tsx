@@ -10,7 +10,7 @@ const SITE = process.env.NEXT_PUBLIC_SITE ?? "https://headsign.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: "Headsign · live buses for Sheridan's campuses",
+  title: "Headsign, live buses for Sheridan's campuses",
   description:
     "A flip-dot bus sign for Davis, HMC and Trafalgar. Live times from Brampton Transit, MiWay and Oakville Transit, plus how to get from one campus to another.",
   openGraph: { type: "website", siteName: "Headsign", images: ["/og.png"] },
