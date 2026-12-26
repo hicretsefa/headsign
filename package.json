@@ -1,0 +1,46 @@
+{
+  "name": "headsign",
+  "version": "1.0.0",
+  "description": "A live flip-dot bus sign for Sheridan College campuses",
+  "homepage": "https://headsign.vercel.app",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "worker": "node scripts/copy-worker.mjs",
+    "predev": "npm run worker",
+    "dev": "next dev -p 3101",
+    "prebuild": "npm run worker",
+    "build": "next build",
+    "start": "next start -p 3101",
+    "data": "node scripts/build-data.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "e2e": "playwright test",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check ."
+  },
+  "dependencies": {
+    "gtfs-realtime-bindings": "^3.0.0",
+    "maplibre-gl": "^6.23.1",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@biomejs/biome": "^2.6.12",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/yauzl": "^3.4.0",
+    "typescript": "^7.1.2",
+    "vitest": "^4.1.12",
+    "yauzl": "^3.4.0"
+  }
+}
