@@ -17,7 +17,7 @@ export const LAST_BIN = 12; // everything later than this piles up here
 
 // the publishable key is meant to be public. the only thing it can do here is call headsign_punctuality()
 const URL_ = process.env.SUPABASE_URL ?? "https://lmadtqswztlycxhrlfmy.supabase.co";
-const KEY = process.env.SUPABASE_KEY ?? "";
+const KEY = process.env.SUPABASE_KEY ?? "sb_publishable_BtA-iVjigWEHLoj5lnDjJg_KjTKlFaG";
 
 export async function getLate(campus: CampusId): Promise<Late | null> {
   if (!KEY) return null;
