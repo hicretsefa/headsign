@@ -14,6 +14,7 @@ Davis, HMC and Trafalgar are in three different cities, and four bus companies c
 - the sky is the real sky. sun position, clouds, rain (yes the wipers work)
 - [wall mode](https://headsign.vercel.app/sign/davis) for a spare monitor
 - [write your own sign](https://headsign.vercel.app/say?n=404&t=sleep+not+found) and send it to someone
+- put the sign in your own readme, [like this](#in-your-readme)
 
 <p>
 <img src="docs/phone.jpg" width="250" alt="On a phone the whole screen is the bus">
@@ -33,6 +34,16 @@ There's no backend server and no api keys.
 **The sign.** One canvas, a 5x7 font I drew by hand and doubled with the scale2x trick for the big numbers. Only the dots that are turning get redrawn, so an idle sign costs nothing. The clack is generated too, there's no audio file.
 
 **How late is it, usually?** Postgres does this one alone: `pg_cron` wakes up every 2 minutes, asks the site what's leaving, and stores the delay. See [supabase/schema.sql](supabase/schema.sql).
+
+## In your readme
+
+![A flip-dot sign that says hi and then shows the next two buses](https://headsign.vercel.app/sign.svg?campus=trafalgar&n=hi&t=this+one+is+live+too)
+
+```md
+![next bus](https://headsign.vercel.app/sign.svg?campus=trafalgar&n=hi&t=this+one+is+live+too)
+```
+
+`campus` is davis, hmc or trafalgar. `n` and `t` are optional, that's the big text on the left and the small one next to it. Github only lets you put images, no javascript, so the whole thing is one svg. Every dot knows what it does on each page of the sign, and css turns it over when it's time.
 
 ## Things that bit me
 

@@ -144,3 +144,19 @@ test("the map waits until you can see it", async ({ page }) => {
   }
   await expect(map).toBeVisible({ timeout: 15_000 });
 });
+
+test("the sign works as a picture in a readme", async ({ page, request, baseURL }) => {
+  const url = `${baseURL}/sign.svg?campus=davis&n=hi&t=<script>alert(1)</script>`;
+  const res = await request.get(url);
+  expect(res.headers()["content-type"]).toContain("image/svg+xml");
+  expect(await res.text()).not.toContain("script"); // the text only ever turns into dots
+
+  await page.goto("/say");
+  const size = await page.evaluate(async (src) => {
+    const img = new Image();
+    img.src = src;
+    await img.decode();
+    return [img.naturalWidth, img.naturalHeight];
+  }, url);
+  expect(size[0] / size[1]).toBeCloseTo(960 / 214, 1);
+});
