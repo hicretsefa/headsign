@@ -1,0 +1,517 @@
+.scene {
+  --road: clamp(48px, 9svh, 92px);
+  --edge: clamp(10px, 1.5vw, 20px);
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  overflow: clip; /* not hidden, that kills position: sticky */
+}
+
+/* ---------- top bar, sits right on the sky */
+.top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px clamp(16px, 3vw, 40px) 8px;
+  color: var(--sky-ink);
+  transition: color 0.8s;
+  & nav {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    & a,
+    & button {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      height: 40px;
+      padding: 0 11px;
+      border-radius: 9px;
+      font-size: 15px;
+      font-weight: 600;
+      &:hover {
+        background: color-mix(in srgb, currentColor 12%, transparent);
+      }
+      & span {
+        padding-top: 2px;
+      }
+    }
+  }
+}
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  padding-top: 5px;
+}
+.weather {
+  font-size: 15px;
+  font-weight: 500;
+  padding-top: 7px;
+  opacity: 0.85;
+}
+
+/* ---------- the bus */
+.bus {
+  position: relative;
+  width: min(1180px, 100% - 2 * clamp(0px, 5vw, 76px));
+  margin: auto auto calc(var(--road) * 0.42);
+  padding: var(--edge) var(--edge) 0;
+  border-radius: 46px 46px 34px 34px;
+  background: var(--paint);
+  color: var(--paint-ink);
+  transition:
+    background 0.6s,
+    color 0.6s;
+  box-shadow:
+    inset 0 3px 0 rgb(255 255 255 / 0.32),
+    inset 7px 0 0 rgb(255 255 255 / 0.1),
+    inset -7px 0 0 rgb(0 0 0 / 0.1);
+}
+.markers {
+  position: absolute;
+  top: -6px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: clamp(16px, 4vw, 52px);
+  & i {
+    width: 26px;
+    height: 9px;
+    border-radius: 5px 5px 0 0;
+    background: #e09a2f;
+  }
+  & i:first-child {
+    margin-right: auto;
+    margin-left: 12%;
+  }
+  & i:last-child {
+    margin-left: auto;
+    margin-right: 12%;
+  }
+}
+.bus[data-lamps] .markers i {
+  background: #ffc35e;
+  box-shadow: 0 0 14px 2px rgb(255 180 70 / 0.7);
+}
+.snowcap {
+  position: absolute;
+  z-index: 1;
+  top: -17px;
+  left: 1.5%;
+  width: 97%;
+  height: 32px;
+  fill: #fbfdff;
+}
+.mirror {
+  position: absolute;
+  top: 17%;
+  width: 44px;
+  height: 128px;
+  border-radius: 13px;
+  background: #15191a;
+  box-shadow: inset 0 0 0 5px #15191a;
+  background-image: linear-gradient(160deg, #6d7f88 0 42%, #55656d 42% 100%);
+  background-clip: content-box;
+  &::before {
+    content: "";
+    position: absolute;
+    top: 22px;
+    width: 34px;
+    height: 9px;
+    background: #15191a;
+  }
+  &[data-side="left"] {
+    left: -64px;
+    &::before {
+      left: 40px;
+    }
+  }
+  &[data-side="right"] {
+    right: -64px;
+    &::before {
+      right: 40px;
+    }
+  }
+}
+.mask {
+  padding: clamp(8px, 1vw, 14px);
+  border-radius: 32px 32px 24px 24px;
+  background: #080a0a;
+}
+.sign {
+  padding: clamp(2px, 0.5vw, 6px) clamp(4px, 1vw, 14px) clamp(8px, 1vw, 14px);
+}
+.glass {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  height: clamp(270px, 100svh - 506px, 470px);
+}
+.pane {
+  position: relative;
+  overflow: hidden;
+  background: #14191b;
+  border-radius: 10px;
+  &:first-child {
+    border-bottom-left-radius: 18px;
+  }
+  &:nth-child(2) {
+    border-bottom-right-radius: 18px;
+  }
+}
+.caption {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  max-width: calc(100% - 24px);
+  padding: 8px 12px 6px;
+  border-radius: 8px;
+  background: #080a0a;
+  color: #e9e7dd;
+  font-size: 14.5px;
+  line-height: 1.2;
+  pointer-events: none;
+  & b {
+    color: var(--dot);
+    margin-right: 3px;
+  }
+}
+.wipers {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: 10px 10px 18px 18px;
+  & i {
+    position: absolute;
+    bottom: -7px;
+    width: 5px;
+    height: min(94%, 23vw);
+    border-radius: 3px;
+    background: linear-gradient(#1f2526 0 74%, #39434a 74%);
+    transform-origin: 50% 100%;
+    transform: rotate(88.4deg);
+    display: none;
+  }
+  & i:first-child {
+    left: 3%;
+  }
+  & i:last-child {
+    left: 53%;
+  }
+  &[data-on] i {
+    display: block;
+    animation: wipe 7s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+  &[data-fast] i {
+    animation-duration: 3s;
+  }
+}
+@keyframes wipe {
+  0%,
+  78%,
+  100% {
+    transform: rotate(88.4deg);
+  }
+  89% {
+    transform: rotate(-3deg);
+  }
+}
+
+/* ---------- below the windshield */
+.nose {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+  padding: 16px clamp(6px, 1.6vw, 22px) 18px;
+}
+.talk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 26px;
+  & p {
+    font-size: clamp(23px, 2.5vw, 34px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    padding-top: 5px;
+    text-wrap: balance;
+  }
+}
+.walk {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  & output {
+    padding-top: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+  & button {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1;
+    background: color-mix(in srgb, var(--paint-ink) 16%, transparent);
+    &:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--paint-ink) 28%, transparent);
+    }
+    &:disabled {
+      opacity: 0.35;
+    }
+  }
+}
+.lamp {
+  display: flex;
+  gap: 6px;
+  padding: 7px;
+  border-radius: 30px;
+  background: #15191a;
+  & i {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 36% 32%, #cfd8db 0 14%, #7f8d93 15% 46%, #56636a 47%);
+    box-shadow: inset 0 0 0 3px #a8b4b9;
+  }
+  & i:nth-child(2) {
+    width: 26px;
+    height: 26px;
+    align-self: center;
+  }
+}
+.nose > .lamp:last-child {
+  flex-direction: row-reverse;
+}
+.bus[data-lamps] .lamp i:first-child {
+  background: #fffbe8;
+  box-shadow:
+    inset 0 0 0 3px #fff,
+    0 0 26px 9px rgb(255 244 200 / 0.75);
+}
+.bumper {
+  display: flex;
+  justify-content: center;
+  gap: clamp(8px, 1.6vw, 20px);
+  margin: 0 calc(-1 * var(--edge) - 8px);
+  padding: 12px 16px 13px;
+  border-radius: 14px 14px 30px 30px;
+  background: #22282a;
+}
+.plate {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  width: 188px;
+  padding: 7px 8px 4px;
+  border-radius: 8px;
+  background: #c3c9c9;
+  color: #37507a;
+  line-height: 1;
+  box-shadow: inset 0 0 0 2px rgb(0 0 0 / 0.14);
+  transition:
+    background 0.15s,
+    transform 0.15s;
+  & small {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  & b {
+    font-size: 33px;
+    font-weight: 800;
+    letter-spacing: 0.055em;
+    line-height: 1;
+    padding-top: 3px;
+  }
+  &:hover {
+    background: #dfe4e3;
+  }
+  &[aria-pressed="true"] {
+    background: #fbfcf8;
+    color: #1c3f9c;
+    transform: translateY(-3px) scale(1.05);
+  }
+}
+.wheel {
+  position: absolute;
+  z-index: -1;
+  bottom: -26px;
+  width: 92px;
+  height: 60px;
+  border-radius: 0 0 14px 14px;
+  background: #101314;
+  &[data-side="left"] {
+    left: 5%;
+  }
+  &[data-side="right"] {
+    right: 5%;
+  }
+}
+.curb {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--road);
+  z-index: 0;
+  background: var(--asphalt);
+  border-top: 7px solid #8d9290;
+}
+.bus {
+  z-index: 1;
+}
+
+/* ---------- smaller laptops */
+@media (max-height: 800px) and (min-width: 761px) {
+  .nose {
+    padding-block: 10px 12px;
+  }
+  .bumper {
+    padding-block: 8px;
+  }
+  .plate b {
+    font-size: 27px;
+  }
+  .scene {
+    --road: 44px;
+  }
+}
+
+/* ---------- phones. the bus basically becomes the phone:
+   sign stuck to the top, bumper stuck to the bottom, everything else scrolls in between */
+@media (max-width: 760px) {
+  .top {
+    padding: 10px 12px 14px 16px;
+    gap: 10px;
+    & nav a:not([title], [aria-label], :only-child),
+    & nav span {
+      display: none;
+    }
+    & nav a,
+    & nav button {
+      padding: 0 10px;
+      min-width: 42px;
+      justify-content: center;
+    }
+  }
+  .weather {
+    font-size: 14.5px;
+    white-space: nowrap;
+    & span {
+      display: none;
+    }
+  }
+  .bus {
+    width: 100%;
+    border-radius: 34px 34px 22px 22px;
+    margin-bottom: calc(var(--road) * 0.5);
+  }
+  .mirror {
+    display: none;
+  }
+  .mask {
+    border-radius: 25px 25px 0 0;
+    padding-top: 0;
+  }
+  .sign {
+    position: sticky;
+    z-index: 3;
+    top: 0;
+    margin: 0 -4px 0;
+    padding-top: calc(8px + env(safe-area-inset-top));
+    border-radius: 25px 25px 0 0;
+    background: #080a0a;
+  }
+  .glass {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 300px;
+    height: auto;
+    gap: 8px;
+  }
+  .pane:first-child,
+  .pane:nth-child(2) {
+    border-radius: 12px;
+  }
+  .wipers {
+    display: none;
+  }
+  .front {
+    position: sticky;
+    z-index: 4;
+    bottom: 0;
+    margin: 0 calc(-1 * var(--edge));
+    border-radius: 0 0 22px 22px;
+    background: var(--paint);
+    box-shadow: 0 -12px 18px -10px rgb(0 0 0 / 0.55);
+  }
+  .nose {
+    display: block;
+    padding: 11px 12px 10px 16px;
+    & .lamp {
+      display: none;
+    }
+  }
+  .talk {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 14px;
+    & p {
+      font-size: 21px;
+      line-height: 1.08;
+    }
+  }
+  .walk {
+    flex: none;
+    gap: 4px;
+    & svg {
+      display: none;
+    }
+    & output {
+      min-width: 38px;
+      text-align: center;
+      line-height: 1.15;
+      & span {
+        display: none;
+      }
+    }
+    & button {
+      width: 38px;
+      height: 38px;
+    }
+  }
+  .bumper {
+    gap: 7px;
+    margin: 0;
+    padding: 9px 10px calc(10px + env(safe-area-inset-bottom));
+    border-radius: 12px 12px 22px 22px;
+  }
+  .plate {
+    flex: 1;
+    width: auto;
+    padding: 7px 4px 5px;
+    & b {
+      font-size: 25px;
+      letter-spacing: 0.03em;
+    }
+    & small:last-child {
+      display: none;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wipers[data-on] i {
+    animation: none;
+  }
+}

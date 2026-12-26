@@ -1,0 +1,108 @@
+.wrap,
+.map {
+  position: absolute;
+  inset: 0;
+}
+.map {
+  font: inherit;
+  background: #14191b;
+  & :global(.maplibregl-ctrl-attrib) {
+    background: rgba(20, 25, 27, 0.8);
+    color: #9aa8ae;
+    font-size: 10px;
+    border-radius: 10px;
+    & a {
+      color: #b9c5ca;
+    }
+  }
+  & :global(.maplibregl-ctrl-attrib-button) {
+    filter: invert(0.75);
+    background-color: transparent;
+  }
+}
+.sorry {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  padding: 40px;
+  color: #a9b4b8;
+}
+.campus {
+  padding: 5px 10px 3px;
+  border-radius: 6px;
+  background: #f4f1e8;
+  color: #12181b;
+  font-weight: 800;
+  font-size: 13px;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+  &::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -5px;
+    width: 10px;
+    height: 10px;
+    margin-left: -5px;
+    background: inherit;
+    transform: rotate(45deg);
+    border-radius: 2px;
+    z-index: -1;
+  }
+}
+.bus {
+  all: unset;
+  cursor: pointer;
+  position: absolute;
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 32px;
+  & b {
+    position: relative;
+    min-width: 30px;
+    padding: 4px 6px 2px;
+    border-radius: 7px;
+    background: var(--c);
+    color: var(--i);
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.2;
+    text-align: center;
+    box-shadow: 0 0 0 2px #14191b;
+  }
+  & i {
+    position: absolute;
+    width: 52px;
+    height: 52px;
+    pointer-events: none;
+    &::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 1px;
+      margin-left: -6px;
+      border: 6px solid transparent;
+      border-top: 0;
+      border-bottom: 9px solid var(--c);
+      filter: drop-shadow(0 0 1px #14191b);
+    }
+  }
+  & i[hidden] {
+    display: none;
+  }
+  &[data-on] {
+    z-index: 3;
+    & b {
+      box-shadow:
+        0 0 0 2px #14191b,
+        0 0 0 5px #e6ef3a;
+    }
+  }
+  &:focus-visible b {
+    box-shadow: 0 0 0 4px #fff;
+  }
+}

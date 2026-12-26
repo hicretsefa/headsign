@@ -1,0 +1,84 @@
+.foot {
+  background: var(--asphalt);
+  color: #e6e8e4;
+  overflow: hidden;
+  border-top: 3px dashed #c9b03a;
+}
+.about {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: clamp(44px, 6vw, 80px) clamp(20px, 4vw, 40px) 10px;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: 34px 48px;
+  & h2 {
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    margin-bottom: 8px;
+  }
+  & p {
+    font-size: 16.5px;
+    line-height: 1.5;
+    color: #c6cac7;
+  }
+}
+/* road paint. stretched the way they do it so drivers can read it from far away */
+.paint {
+  perspective: 420px;
+  perspective-origin: 50% -30%;
+  height: clamp(110px, 21vw, 290px);
+  display: grid;
+  place-items: end center;
+  user-select: none;
+  & span {
+    font-size: clamp(70px, 17.5vw, 250px);
+    font-weight: 900;
+    line-height: 0.72;
+    letter-spacing: -0.02em;
+    color: #dfe0d6;
+    transform: rotateX(48deg) scaleY(1.35);
+    transform-origin: 50% 100%;
+    /* worn out by a few thousand tires */
+    mask-image: url("/worn.svg");
+    mask-size: 640px;
+  }
+}
+.small {
+  position: relative;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 34px clamp(20px, 4vw, 40px) 44px;
+  display: grid;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #aab0ac;
+  & a {
+    color: #e6e8e4;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    &:hover {
+      color: var(--dot);
+    }
+  }
+}
+@media (max-width: 760px) {
+  .about {
+    grid-template-columns: 1fr;
+  }
+}
+.say {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 22px clamp(20px, 4vw, 40px) 0;
+  font-size: 19px;
+  font-weight: 700;
+  & a {
+    color: var(--dot);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+}
