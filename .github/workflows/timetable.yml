@@ -1,0 +1,29 @@
+# agencies push new timetables whenever they feel like it. grab them every monday morning,
+# rebuild the json files and let vercel redeploy
+name: timetable
+on:
+  schedule:
+    - cron: "20 8 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run data -- --fresh
+      - run: npm test
+      - name: push if something changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data public/data
+          git diff --cached --quiet || (git commit -m "new timetables" && git push)
