@@ -277,6 +277,19 @@
     gap: 10px;
     padding: 9px 0 8px 6px;
   }
+  /* not enough room for both, and where to stand matters more than which road it takes */
+  .road {
+    display: none;
+  }
+  .what small {
+    white-space: normal;
+  }
+  .side {
+    white-space: nowrap;
+  }
+  .what > span {
+    gap: 8px;
+  }
   .rows li + li::before {
     left: 64px;
   }
@@ -291,6 +304,14 @@
     background: #222a2d;
     font-size: 15px;
     font-weight: 700;
+  }
+}
+@media (max-width: 380px) {
+  .row {
+    gap: 8px;
+  }
+  .star {
+    width: 36px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

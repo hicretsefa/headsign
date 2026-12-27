@@ -28,6 +28,18 @@ type Props = {
 
 export const starKey = (d: Pick<Departure, "agency" | "route">) => `${d.agency}:${d.route}`;
 
+/** "Campus terminal, west side" may only break after the comma, a lonely "side" looks silly */
+function Spot({ at }: { at: string }) {
+  const cut = at.lastIndexOf(", ") + 2;
+  if (cut < 2) return at;
+  return (
+    <>
+      {at.slice(0, cut)}
+      <span className={css.side}>{at.slice(cut)}</span>
+    </>
+  );
+}
+
 export function List(p: Props) {
   const { board, now, campus } = p;
   const [open, setOpen] = useState(false); // phones only show a few until you ask
@@ -120,8 +132,8 @@ export function List(p: Props) {
                   </span>
                   <span>
                     <small>
-                      {d.via === "GO bus" ? "From" : `${d.via} from`} {d.stop}
-                      {d.platform && `, platform ${d.platform}`}
+                      <span className={css.road}>{d.via === "GO bus" ? "From " : `${d.via} from `}</span>
+                      <Spot at={d.platform ? `${d.stop}, platform ${d.platform}` : d.stop} />
                     </small>
                     <small data-tone={st.tone}>
                       {(d.status === "live" || d.status === "inbound") && <em className={css.dot} />}
