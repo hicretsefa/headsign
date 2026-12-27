@@ -28,9 +28,10 @@ export function nudge(d: Departure | null, walk: number, now: number): string {
   if (d.status === "cancelled") return `The ${d.route} got cancelled. Pick another one.`;
   const left = Math.floor((d.est - walk * 60 - now) / 60);
   if (left > 60) return `The ${d.route} is ages away. Go eat something.`;
-  if (left > 12) return `You've got ${left} min before you have to leave.`;
-  if (left > 2) return `Leave in ${left} min for the ${d.route}.`;
-  if (left > 0) return `Grab your bag. ${left} min.`;
+  const min = `${left}\u00a0min`; // a line that starts with "min" looks silly
+  if (left > 12) return `You've got ${min} before you have to leave.`;
+  if (left > 2) return `Leave in ${min} for the ${d.route}.`;
+  if (left > 0) return `Grab your bag. ${min}.`;
   if (left === 0) return `Leave now for the ${d.route}.`;
   if (left >= -3) return `The ${d.route} is doable if you run.`;
   return `You won't make the ${d.route}.`;
